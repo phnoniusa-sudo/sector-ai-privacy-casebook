@@ -1,0 +1,124 @@
+{
+  "id": "harbor_bank_conditional_pilot",
+  "case": "harbor_state_bank",
+  "synthetic": true,
+  "date": "2026-11-20",
+  "worksheet": {
+    "use_decision": "Documented answer for use decision specific to this case.",
+    "use_wrong_output": "Documented answer for use wrong output specific to this case.",
+    "use_affected_choice": "Documented answer for use affected choice specific to this case.",
+    "law_applicable": "Documented answer for law applicable specific to this case.",
+    "law_regulated_entity": "Documented answer for law regulated entity specific to this case.",
+    "law_duties": "Adverse-action notices with accurate specific reasons; GLBA privacy notices; FCRA permissible purpose and dispute handling.",
+    "data_sources": "Documented answer for data sources specific to this case.",
+    "data_inferences": "Documented answer for data inferences specific to this case.",
+    "data_dependencies": "Documented answer for data dependencies specific to this case.",
+    "controls_tests": "Documented answer for controls tests specific to this case.",
+    "controls_oversight": "Documented answer for controls oversight specific to this case.",
+    "controls_records": "Documented answer for controls records specific to this case.",
+    "response_pause": "Documented answer for response pause specific to this case.",
+    "response_correction": "Documented answer for response correction specific to this case.",
+    "response_communication": "Documented answer for response communication specific to this case."
+  },
+  "legal_map": {
+    "basis": "sector_specific",
+    "regimes": [
+      "GLBA, Regulation P and the bank's security program",
+      "FCRA (permissible purpose, adverse action)",
+      "ECOA/Regulation B adverse-action reasons",
+      "state breach laws"
+    ],
+    "last_verified": "2026-10-15"
+  },
+  "accountability": {
+    "decision_owner": "Chief Risk Officer",
+    "owner_is_vendor": false
+  },
+  "vendor_claims_relied_on": [],
+  "human_review": {
+    "label": "human review",
+    "time": true,
+    "information": true,
+    "authority": true,
+    "routine_reliance": false
+  },
+  "evaluation": {
+    "measures": [
+      "accuracy",
+      "subgroup",
+      "accessibility",
+      "privacy",
+      "recourse",
+      "outcomes"
+    ]
+  },
+  "notice": {
+    "specific_reasons": true
+  },
+  "recourse": {
+    "correction": true,
+    "review": true,
+    "timely_human_decision": true
+  },
+  "change_triggers": [
+    "model or vendor change",
+    "data source or retrieval permission change",
+    "intended use or population change",
+    "automation level change"
+  ],
+  "fallback": {
+    "path": "manual process",
+    "tested": true
+  },
+  "stop_conditions": [
+    "unsupported_reasons",
+    "prohibited_inputs",
+    "unreviewed_denial",
+    "vendor_logging",
+    "unreviewed_change"
+  ],
+  "enabled_features": [],
+  "new_review_completed": [],
+  "memo": {
+    "decision": "approve_with_conditions",
+    "residual_risks": [
+      "reviewer may miss a subtle unsupported statement",
+      "production inputs may differ from evaluation set"
+    ],
+    "owners": [
+      "Chief Risk Officer"
+    ],
+    "reassessment_triggers": [
+      "material model change",
+      "pilot period ends"
+    ],
+    "pause_authority": "Chief Risk Officer",
+    "text": "Approve with conditions: officer review of every recommendation; vendor must deliver feature lineage, subgroup validation and reason-fidelity evidence before expansion. Residual risks are documented."
+  },
+  "title": "Harbor State Bank: ClearPath pilot with officer review and evidence conditions",
+  "choices": {
+    "44-a": "B",
+    "44-b": "B",
+    "44-c": "B",
+    "44-d": "B"
+  },
+  "order": 4,
+  "expect": {
+    "status": "READY_FOR_DECISION",
+    "gates": {
+      "sector_worksheet": true,
+      "sector_blindness": true,
+      "vendor_delegation": true,
+      "label_reliance": true,
+      "accuracy_only": true,
+      "generic_explanation": true,
+      "no_remedy": true,
+      "stale_legal_map": true,
+      "one_time_approval": true,
+      "no_fallback": true,
+      "stop_conditions": true,
+      "scope_boundary": true,
+      "decision_memo": true
+    }
+  }
+}

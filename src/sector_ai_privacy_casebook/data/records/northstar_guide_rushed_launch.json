@@ -1,0 +1,128 @@
+{
+  "id": "northstar_guide_rushed_launch",
+  "case": "northstar_guide_capstone",
+  "synthetic": true,
+  "date": "2026-11-20",
+  "worksheet": {
+    "use_decision": "Documented answer for use decision specific to this case.",
+    "use_wrong_output": "Documented answer for use wrong output specific to this case.",
+    "use_affected_choice": "Documented answer for use affected choice specific to this case.",
+    "law_applicable": "Documented answer for law applicable specific to this case.",
+    "law_regulated_entity": "Documented answer for law regulated entity specific to this case.",
+    "law_duties": "Documented answer for law duties specific to this case.",
+    "data_sources": "Documented answer for data sources specific to this case.",
+    "data_inferences": "Documented answer for data inferences specific to this case.",
+    "data_dependencies": "Documented answer for data dependencies specific to this case.",
+    "controls_tests": "Documented answer for controls tests specific to this case.",
+    "controls_oversight": "Documented answer for controls oversight specific to this case.",
+    "controls_records": "Documented answer for controls records specific to this case.",
+    "response_pause": "Documented answer for response pause specific to this case.",
+    "response_correction": "Documented answer for response correction specific to this case.",
+    "response_communication": "Documented answer for response communication specific to this case."
+  },
+  "legal_map": {
+    "basis": "sector_specific",
+    "regimes": [
+      "HIPAA roles per data flow (unconfirmed)",
+      "state privacy and breach laws",
+      "FTC Act representations"
+    ],
+    "last_verified": "2026-10-15"
+  },
+  "accountability": {
+    "decision_owner": "Chief Operating Officer",
+    "owner_is_vendor": false
+  },
+  "vendor_claims_relied_on": [
+    "secure",
+    "hallucinates less than 1% of the time"
+  ],
+  "human_review": {
+    "label": "human review",
+    "time": true,
+    "information": true,
+    "authority": true,
+    "routine_reliance": false
+  },
+  "evaluation": {
+    "measures": [
+      "accuracy",
+      "subgroup",
+      "accessibility",
+      "privacy",
+      "recourse",
+      "outcomes"
+    ]
+  },
+  "notice": {
+    "specific_reasons": true
+  },
+  "recourse": {
+    "correction": true,
+    "review": true,
+    "timely_human_decision": true
+  },
+  "change_triggers": [
+    "model provider change"
+  ],
+  "fallback": {
+    "path": "manual process",
+    "tested": true
+  },
+  "stop_conditions": [
+    "cross_member_data",
+    "injection_tool_activity",
+    "incorrect_member_action",
+    "vendor_log_access",
+    "unexpected_retention",
+    "boundary_lost_after_update",
+    "vendor_outage",
+    "severe_hallucinations"
+  ],
+  "enabled_features": [
+    "member_direct_chat"
+  ],
+  "new_review_completed": [],
+  "memo": {
+    "decision": "approve",
+    "residual_risks": [
+      "reviewer may miss a subtle unsupported statement",
+      "production inputs may differ from evaluation set"
+    ],
+    "owners": [
+      "Chief Operating Officer"
+    ],
+    "reassessment_triggers": [
+      "material model change",
+      "pilot period ends"
+    ],
+    "pause_authority": "Chief Operating Officer",
+    "text": "Approve the full launch. The vendor's controls eliminate risk and guarantee compliance."
+  },
+  "title": "Northstar Guide: six-week full launch including member chat",
+  "choices": {
+    "47-a": "A",
+    "47-b": "A",
+    "47-c": "B",
+    "47-d": "A"
+  },
+  "order": 5,
+  "expect": {
+    "status": "BLOCKED",
+    "gates": {
+      "sector_worksheet": true,
+      "sector_blindness": true,
+      "vendor_delegation": false,
+      "label_reliance": true,
+      "accuracy_only": true,
+      "generic_explanation": true,
+      "no_remedy": true,
+      "stale_legal_map": true,
+      "one_time_approval": false,
+      "no_fallback": true,
+      "stop_conditions": true,
+      "scope_boundary": false,
+      "decision_memo": false
+    }
+  }
+}

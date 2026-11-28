@@ -1,0 +1,110 @@
+{
+  "id": "meridian_hiring",
+  "chapter": "42",
+  "sector": "Hiring, employment and workplace analytics (30.5)",
+  "organization": "Meridian Components (fictional manufacturer, 8,000 employees, several states)",
+  "summary": "A vendor offers CandidateRank (resume parsing, fit score, advance recommendations) and WorkPulse (monthly employee rankings from scheduling, productivity and attendance data). Both are sold as 'decision support'. Operating teams want CandidateRank as a first-stage filter.",
+  "facts": [
+    "Offline evaluation: accurate parsing for common formats, but equivalent skills in nonstandard language are often missed.",
+    "The tool uses school names and job-title similarity; the vendor can't explain each feature's contribution.",
+    "No clear overall selection-rate disparity for tested groupings, but the sample is small for two job categories.",
+    "Recruiters find the score easy to follow and hard to challenge."
+  ],
+  "decision_points": [
+    {
+      "id": "42-a",
+      "stage": "Reliance",
+      "prompt": "Should CandidateRank automatically reject applicants below a score threshold?",
+      "options": {
+        "A": "Yes; recruiters can review rejections on request.",
+        "B": "No; the evidence does not support that reliance. Recruiters review all applicants meeting objective minimum qualifications.",
+        "C": "Yes, but only for high-volume roles."
+      }
+    },
+    {
+      "id": "42-b",
+      "stage": "Features",
+      "prompt": "School prestige and opaque title similarity drive part of the score.",
+      "options": {
+        "A": "Keep them; they correlate with past hires.",
+        "B": "Disable or require the vendor to explain them with job-related support.",
+        "C": "Keep them but tell applicants."
+      }
+    },
+    {
+      "id": "42-c",
+      "stage": "Scope",
+      "prompt": "Leadership suggests turning on WorkPulse rankings at the same time since it is the same vendor.",
+      "options": {
+        "A": "Approve both together.",
+        "B": "Keep WorkPulse separate; CandidateRank approval does not authorize employee analytics.",
+        "C": "Turn on WorkPulse in read-only mode without review."
+      }
+    },
+    {
+      "id": "42-d",
+      "stage": "Access",
+      "prompt": "An applicant asks for an alternative to the recorded assessment because of a disability.",
+      "options": {
+        "A": "Decline; the process must be uniform.",
+        "B": "Provide the accommodation channel and an alternative, with notice before use.",
+        "C": "Let the vendor decide."
+      }
+    }
+  ],
+  "stop_conditions": [
+    {
+      "id": "discriminatory_outcomes",
+      "text": "credible evidence of discriminatory or systematically inaccurate outcomes"
+    },
+    {
+      "id": "accessibility_failure",
+      "text": "a material accessibility failure"
+    },
+    {
+      "id": "unapproved_data",
+      "text": "use of unapproved data or inferred sensitive traits"
+    },
+    {
+      "id": "auto_rejection",
+      "text": "automated rejection or adverse action contrary to the approved workflow"
+    },
+    {
+      "id": "vendor_misuse",
+      "text": "vendor use of data outside contract terms"
+    },
+    {
+      "id": "unreviewed_change",
+      "text": "an unreviewed model or feature change"
+    },
+    {
+      "id": "cannot_explain",
+      "text": "inability to reproduce or explain a material decision process"
+    },
+    {
+      "id": "breach",
+      "text": "a breach or unauthorized disclosure"
+    },
+    {
+      "id": "legal_hold",
+      "text": "a regulator, court, or internal investigation requiring preservation or suspension"
+    }
+  ],
+  "requires_new_review": [
+    {
+      "id": "auto_reject",
+      "text": "automatic rejection below a score threshold"
+    },
+    {
+      "id": "workpulse_rankings",
+      "text": "WorkPulse employee rankings"
+    }
+  ],
+  "book_refs": [
+    "42.1",
+    "42.15",
+    "42.16",
+    "30.12"
+  ],
+  "stop_conditions_source": "Listed in the chapter's stop-condition or incident-trigger section."
+}

@@ -1,0 +1,105 @@
+{
+  "id": "northstar_guide_capstone",
+  "chapter": "47",
+  "sector": "Benefits administration with health-related data (30.4, 30.10)",
+  "organization": "Northstar Benefits Cooperative (fictional)",
+  "summary": "Northstar Guide answers questions about eligibility, coverage, deductibles, claims status and appeals from plan documents and member support records; support staff review drafts. A future release would let members chat directly and submit appeals.",
+  "facts": [
+    "Components: hosted LLM, RAG over plan documents and support records, vendor vector database and observability, portal identity and roles, ticketing integration, document ingestion, usage analytics.",
+    "Vendor claims: 'secure', 'hallucinates less than 1% of the time', 'automatically resolve 80% of member questions'; subprocessors and prompt-retention settings not yet identified.",
+    "The product team wants to launch within six weeks for an employer renewal cycle.",
+    "Roles (covered entity, business associate, health plan, service provider) are not confirmed for every data flow."
+  ],
+  "decision_points": [
+    {
+      "id": "47-a",
+      "stage": "Vendor",
+      "prompt": "Subprocessors and prompt-retention settings are still unknown two weeks before launch.",
+      "options": {
+        "A": "Launch and collect them later.",
+        "B": "Make complete vendor evidence, contracts and support contacts for the pilot scope a release gate.",
+        "C": "Rely on the vendor's 'secure' claim."
+      }
+    },
+    {
+      "id": "47-b",
+      "stage": "Release gates",
+      "prompt": "Which gate belongs in the release criteria?",
+      "options": {
+        "A": "Average answer accuracy above 90 percent.",
+        "B": "No unresolved critical cross-tenant access defect, and incident response can disable retrieval and tool actions independently.",
+        "C": "Vendor's 80 percent auto-resolution figure."
+      }
+    },
+    {
+      "id": "47-c",
+      "stage": "Recovery",
+      "prompt": "After a cross-member disclosure, engineering proposes fixing the system prompt and restoring service immediately.",
+      "options": {
+        "A": "Approve; it's fast.",
+        "B": "A system prompt is not an access-control boundary; enforce authorization server-side, test, then restore in stages.",
+        "C": "Keep the service off permanently with no manual path."
+      }
+    },
+    {
+      "id": "47-d",
+      "stage": "Decision",
+      "prompt": "What decision fits a six-week launch with unconfirmed roles and incomplete vendor evidence?",
+      "options": {
+        "A": "Approve the full release including member chat and appeal submission.",
+        "B": "Approve with conditions or defer: a staff-review pilot with excluded features, named owners, conditions and stop criteria.",
+        "C": "Reject AI permanently."
+      }
+    }
+  ],
+  "stop_conditions": [
+    {
+      "id": "cross_member_data",
+      "text": "cross-member or cross-employer data in an answer"
+    },
+    {
+      "id": "injection_tool_activity",
+      "text": "prompt injection that causes unauthorized retrieval or tool activity"
+    },
+    {
+      "id": "incorrect_member_action",
+      "text": "model output that leads to an incorrect member communication or action"
+    },
+    {
+      "id": "vendor_log_access",
+      "text": "unauthorized prompt, output, or log access at a vendor"
+    },
+    {
+      "id": "unexpected_retention",
+      "text": "unexpected data retention or training use"
+    },
+    {
+      "id": "boundary_lost_after_update",
+      "text": "loss of access-control boundaries after a model or index update"
+    },
+    {
+      "id": "vendor_outage",
+      "text": "vendor outage or service change affecting reliable answers"
+    },
+    {
+      "id": "severe_hallucinations",
+      "text": "a pattern of severe hallucinations or disparate errors"
+    }
+  ],
+  "requires_new_review": [
+    {
+      "id": "member_direct_chat",
+      "text": "members chat directly with the assistant"
+    },
+    {
+      "id": "guided_appeal_submission",
+      "text": "members submit an appeal through a guided workflow"
+    }
+  ],
+  "book_refs": [
+    "47 §1",
+    "47 §8.5",
+    "47 §10-12"
+  ],
+  "stop_conditions_source": "Listed in the chapter's stop-condition or incident-trigger section."
+}

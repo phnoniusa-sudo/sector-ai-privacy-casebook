@@ -1,24 +1,15 @@
 # Design outline
 
-**Status: scaffold only.** This note records intended shape. Nothing described here is implemented yet.
-
 ## Purpose
 
-Discussion workbooks for the book's sector case studies and capstone: customer-service GenAI, hiring and employee analytics, a health app, a financial-institution tool, and a responsible product launch.
+Discussion workbooks and a decision-record reviewer for the book's sector case studies and capstone (Ch. 30, 41-44, 47).
 
-## Source
+## Pipeline
 
-*AI Governance, Privacy, and U.S. Data Protection (G. Phnoni)* — Chapters 30, 41–44, and 47.
-
-## Intended shape
-
-- Keep all examples synthetic or explicitly labeled as fictional.
-- Produce worksheets, schemas, checklists, or tests that support privacy operations and AI governance.
-- Stay design-only: no exploit code, no live-system attacks, and no legal opinions.
-
-## Next (not in this commit)
-
-Implement the planned scope in later, reviewed increments.
+1. `cases.py` loads the five case workbooks (`data/cases`) and team decision records (`data/records`, or your own JSON).
+2. `review.py` applies 13 gates: the 30.11 worksheet, the nine 30.13 failure patterns, stop conditions, scope boundary and decision memo. Blocking gates make a record BLOCKED; others make it GAPS.
+3. `workbook.py` runs a record, compares it with `expect`, and renders a case workbook in Markdown.
+4. `plugins.py` loads the private core when installed (`CASEBOOK_NO_CORE=1` disables it); the core scores the record's decision-point choices against answer keys.
 
 ## Disclaimer
 

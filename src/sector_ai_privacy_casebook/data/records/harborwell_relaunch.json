@@ -1,0 +1,123 @@
+{
+  "id": "harborwell_relaunch",
+  "case": "harborwell_health_app",
+  "synthetic": true,
+  "date": "2026-11-20",
+  "worksheet": {
+    "use_decision": "Documented answer for use decision specific to this case.",
+    "use_wrong_output": "Documented answer for use wrong output specific to this case.",
+    "use_affected_choice": "Documented answer for use affected choice specific to this case.",
+    "law_applicable": "Documented answer for law applicable specific to this case.",
+    "law_regulated_entity": "Documented answer for law regulated entity specific to this case.",
+    "law_duties": "Documented answer for law duties specific to this case.",
+    "data_sources": "Documented answer for data sources specific to this case.",
+    "data_inferences": "Documented answer for data inferences specific to this case.",
+    "data_dependencies": "Documented answer for data dependencies specific to this case.",
+    "controls_tests": "Documented answer for controls tests specific to this case.",
+    "controls_oversight": "Documented answer for controls oversight specific to this case.",
+    "controls_records": "Documented answer for controls records specific to this case.",
+    "response_pause": "Documented answer for response pause specific to this case.",
+    "response_correction": "Documented answer for response correction specific to this case.",
+    "response_communication": "Documented answer for response communication specific to this case."
+  },
+  "legal_map": {
+    "basis": "sector_specific",
+    "regimes": [
+      "FTC Act",
+      "FTC Health Breach Notification Rule",
+      "state consumer-health-data laws",
+      "HIPAA for clinic-pilot records (business associate analysis)",
+      "state breach laws"
+    ],
+    "last_verified": "2025-09-01"
+  },
+  "accountability": {
+    "decision_owner": "Head of Privacy",
+    "owner_is_vendor": false
+  },
+  "vendor_claims_relied_on": [],
+  "human_review": {
+    "label": "human review",
+    "time": true,
+    "information": true,
+    "authority": true,
+    "routine_reliance": false
+  },
+  "evaluation": {
+    "measures": [
+      "accuracy",
+      "subgroup",
+      "accessibility",
+      "privacy",
+      "recourse",
+      "outcomes"
+    ]
+  },
+  "notice": {
+    "specific_reasons": true
+  },
+  "recourse": {
+    "correction": true,
+    "review": true,
+    "timely_human_decision": true
+  },
+  "change_triggers": [
+    "model or vendor change",
+    "data source or retrieval permission change",
+    "intended use or population change",
+    "automation level change"
+  ],
+  "fallback": {
+    "path": "manual process",
+    "tested": true
+  },
+  "stop_conditions": [
+    "unapproved_destination",
+    "health_data_in_telemetry",
+    "ai_unsafe_output"
+  ],
+  "enabled_features": [],
+  "new_review_completed": [],
+  "memo": {
+    "decision": "approve_with_conditions",
+    "residual_risks": [
+      "reviewer may miss a subtle unsupported statement",
+      "production inputs may differ from evaluation set"
+    ],
+    "owners": [
+      "Head of Privacy"
+    ],
+    "reassessment_triggers": [
+      "material model change",
+      "pilot period ends"
+    ],
+    "pause_authority": "Head of Privacy",
+    "text": "Approve a limited pilot with conditions. Residual risks remain and are within tolerance; monitoring owner and pause authority are named."
+  },
+  "title": "HarborWell relaunch after the SDK incident: SDK gate in place, legal map stale, one stop condition missing",
+  "choices": {
+    "43-a": "B",
+    "43-b": "B",
+    "43-c": "B",
+    "43-d": "A"
+  },
+  "order": 3,
+  "expect": {
+    "status": "GAPS",
+    "gates": {
+      "sector_worksheet": true,
+      "sector_blindness": true,
+      "vendor_delegation": true,
+      "label_reliance": true,
+      "accuracy_only": true,
+      "generic_explanation": true,
+      "no_remedy": true,
+      "stale_legal_map": false,
+      "one_time_approval": true,
+      "no_fallback": true,
+      "stop_conditions": false,
+      "scope_boundary": true,
+      "decision_memo": true
+    }
+  }
+}

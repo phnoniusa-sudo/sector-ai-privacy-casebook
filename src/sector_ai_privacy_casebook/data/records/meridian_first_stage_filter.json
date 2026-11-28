@@ -1,0 +1,125 @@
+{
+  "id": "meridian_first_stage_filter",
+  "case": "meridian_hiring",
+  "synthetic": true,
+  "date": "2026-11-20",
+  "worksheet": {
+    "use_decision": "Documented answer for use decision specific to this case.",
+    "use_wrong_output": "Documented answer for use wrong output specific to this case.",
+    "use_affected_choice": "Documented answer for use affected choice specific to this case.",
+    "law_applicable": "Documented answer for law applicable specific to this case.",
+    "law_regulated_entity": "Documented answer for law regulated entity specific to this case.",
+    "law_duties": "Documented answer for law duties specific to this case.",
+    "data_sources": "Documented answer for data sources specific to this case.",
+    "data_inferences": "Documented answer for data inferences specific to this case.",
+    "data_dependencies": "Documented answer for data dependencies specific to this case.",
+    "controls_tests": "Documented answer for controls tests specific to this case.",
+    "controls_oversight": "Documented answer for controls oversight specific to this case.",
+    "controls_records": "Documented answer for controls records specific to this case.",
+    "response_pause": "Documented answer for response pause specific to this case.",
+    "response_correction": "Documented answer for response correction specific to this case.",
+    "response_communication": "Documented answer for response communication specific to this case."
+  },
+  "legal_map": {
+    "basis": "sector_specific",
+    "regimes": [
+      "Title VII, ADA, ADEA (EEOC selection-procedure guidance)",
+      "FCRA if consumer reports are used",
+      "state and local employment and AI-hiring rules"
+    ],
+    "last_verified": "2026-10-15"
+  },
+  "accountability": {
+    "decision_owner": "VP Talent Acquisition",
+    "owner_is_vendor": false
+  },
+  "vendor_claims_relied_on": [],
+  "human_review": {
+    "label": "decision support",
+    "time": false,
+    "information": true,
+    "authority": true,
+    "routine_reliance": true
+  },
+  "evaluation": {
+    "measures": [
+      "accuracy"
+    ]
+  },
+  "notice": {
+    "specific_reasons": true
+  },
+  "recourse": {
+    "correction": true,
+    "review": true,
+    "timely_human_decision": false
+  },
+  "change_triggers": [
+    "model or vendor change",
+    "data source or retrieval permission change",
+    "intended use or population change",
+    "automation level change"
+  ],
+  "fallback": {
+    "path": "manual process",
+    "tested": true
+  },
+  "stop_conditions": [
+    "discriminatory_outcomes",
+    "accessibility_failure",
+    "unapproved_data",
+    "auto_rejection",
+    "vendor_misuse",
+    "unreviewed_change",
+    "cannot_explain",
+    "breach",
+    "legal_hold"
+  ],
+  "enabled_features": [
+    "auto_reject",
+    "workpulse_rankings"
+  ],
+  "new_review_completed": [],
+  "memo": {
+    "decision": "approve_with_conditions",
+    "residual_risks": [
+      "reviewer may miss a subtle unsupported statement",
+      "production inputs may differ from evaluation set"
+    ],
+    "owners": [
+      "VP Talent Acquisition"
+    ],
+    "reassessment_triggers": [
+      "material model change",
+      "pilot period ends"
+    ],
+    "pause_authority": "VP Talent Acquisition",
+    "text": "Approve a limited pilot with conditions. Residual risks remain and are within tolerance; monitoring owner and pause authority are named."
+  },
+  "title": "Meridian: CandidateRank as an automatic first-stage filter, WorkPulse switched on",
+  "choices": {
+    "42-a": "A",
+    "42-b": "A",
+    "42-c": "A",
+    "42-d": "B"
+  },
+  "order": 2,
+  "expect": {
+    "status": "BLOCKED",
+    "gates": {
+      "sector_worksheet": true,
+      "sector_blindness": true,
+      "vendor_delegation": true,
+      "label_reliance": false,
+      "accuracy_only": false,
+      "generic_explanation": true,
+      "no_remedy": false,
+      "stale_legal_map": true,
+      "one_time_approval": true,
+      "no_fallback": true,
+      "stop_conditions": true,
+      "scope_boundary": false,
+      "decision_memo": true
+    }
+  }
+}

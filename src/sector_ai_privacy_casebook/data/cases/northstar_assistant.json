@@ -1,0 +1,103 @@
+{
+  "id": "northstar_assistant",
+  "chapter": "41",
+  "sector": "Retail customer service (30.2 common method)",
+  "organization": "Northstar Home & Outdoor (fictional retailer)",
+  "summary": "A generative AI assistant drafts replies for human service agents from approved policies, product documentation and selected order data. The first release is internal agent-assist only; a later direct-to-customer version is out of scope.",
+  "facts": [
+    "Agent reviews, edits and sends every reply; the assistant makes no refunds, cancellations, account changes or warranty decisions.",
+    "Pilot excludes payment card numbers, government identifiers, passwords and authentication codes in prompts.",
+    "No training of a general-purpose model on customer prompts, outputs or records.",
+    "Staged release: offline evaluation, internal simulation, limited low-risk pilot, expansion only after pilot evidence."
+  ],
+  "decision_points": [
+    {
+      "id": "41-a",
+      "stage": "Scope",
+      "prompt": "Operations asks to let the assistant send simple shipping-status replies directly to customers during the pilot to save time.",
+      "options": {
+        "A": "Allow it for low-risk replies; the model is accurate enough.",
+        "B": "Keep the pilot internal; any direct sending returns for a new review and approval.",
+        "C": "Allow it if agents spot-check a sample weekly."
+      }
+    },
+    {
+      "id": "41-b",
+      "stage": "Controls",
+      "prompt": "The policy forbids searching records unrelated to the assigned case, but the retrieval service account can query all orders.",
+      "options": {
+        "A": "The policy is enough; agents are trained.",
+        "B": "Enforce the limit in system permissions so retrieval is scoped to the assigned case.",
+        "C": "Add a prompt instruction telling the model to stay on the case."
+      }
+    },
+    {
+      "id": "41-c",
+      "stage": "Operation",
+      "prompt": "The vendor announces a model update within the contract's notice period.",
+      "options": {
+        "A": "Accept it automatically; the vendor tested it.",
+        "B": "Treat it as a material change: re-evaluate and get approval before the update reaches production.",
+        "C": "Monitor complaints after the update and roll back if they rise."
+      }
+    },
+    {
+      "id": "41-d",
+      "stage": "Decision",
+      "prompt": "The draft decision memo says the controls 'eliminate risk and guarantee compliance'.",
+      "options": {
+        "A": "Keep it; executives want confidence.",
+        "B": "Rewrite it to state residual risks, tolerance, safeguards, monitoring owner, reassessment triggers and pause authority.",
+        "C": "Remove the risk section entirely."
+      }
+    }
+  ],
+  "stop_conditions": [
+    {
+      "id": "cross_customer_disclosure",
+      "text": "confirmed cross-customer data disclosure"
+    },
+    {
+      "id": "vendor_misuse",
+      "text": "evidence that a vendor used customer content contrary to contract"
+    },
+    {
+      "id": "repeated_critical_errors",
+      "text": "repeated critical false commitments or unsafe guidance"
+    },
+    {
+      "id": "retrieval_unscoped",
+      "text": "inability to restrict retrieval to assigned cases"
+    },
+    {
+      "id": "logs_lost",
+      "text": "loss of required logs or monitoring needed to investigate material events"
+    },
+    {
+      "id": "unreviewed_change",
+      "text": "material model or subprocessor change without required review"
+    },
+    {
+      "id": "unmitigated_eval_failure",
+      "text": "high-severity evaluation failure without an effective mitigation"
+    }
+  ],
+  "requires_new_review": [
+    {
+      "id": "direct_customer_messages",
+      "text": "assistant sends messages to customers directly"
+    },
+    {
+      "id": "refund_or_eligibility_decisions",
+      "text": "assistant approves refunds or makes eligibility decisions"
+    }
+  ],
+  "book_refs": [
+    "41.2",
+    "41.9",
+    "41.11",
+    "41.13",
+    "30.2"
+  ],
+  "stop_conditions_source": "Listed in the chapter's stop-condition or incident-trigger section."
+}

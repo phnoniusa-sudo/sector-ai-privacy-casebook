@@ -1,0 +1,89 @@
+{
+  "id": "harborwell_health_app",
+  "chapter": "43",
+  "sector": "Health and health-related services (30.4)",
+  "organization": "HarborWell (fictional consumer health app with a clinic pilot)",
+  "summary": "A consumer app for medication reminders, symptoms, sleep, wearable data and an AI weekly summary; a separate clinic pilot uses the same code with an admin console. Analytics and advertising SDKs initialized in the app shell could observe screen names and event payloads on health pages.",
+  "facts": [
+    "'Health app' is a product description, not a legal status; HIPAA depends on parties, data and services.",
+    "Hashed account IDs and generic event labels were assumed anonymous, but screen paths, timestamps and device identifiers could reveal use of a medication or symptom feature.",
+    "Incident: an SDK wrapper change sent the medication-timeline screen name, an advertising ID, an account-derived token and a timestamp to an ad vendor for 11 days; the vendor matched some IDs to its audience graph.",
+    "The direct-to-consumer and clinic cohorts may need separate conclusions."
+  ],
+  "decision_points": [
+    {
+      "id": "43-a",
+      "stage": "Legal status",
+      "prompt": "Engineering says HIPAA doesn't apply because 'we're a consumer app', so there is nothing more to analyze.",
+      "options": {
+        "A": "Agree; consumer apps are unregulated.",
+        "B": "Map each cohort separately: HIPAA for clinic-pilot records if HarborWell is a business associate; FTC Act, HBNR, state consumer-health and breach laws for the consumer app.",
+        "C": "Treat everything as HIPAA PHI to be safe and stop there."
+      }
+    },
+    {
+      "id": "43-b",
+      "stage": "SDK gate",
+      "prompt": "Marketing wants the ad-measurement SDK on the medication timeline to attribute campaigns.",
+      "options": {
+        "A": "Allow it with hashed IDs.",
+        "B": "No advertising pixels or session replay on authenticated health pages; SDKs pass an allowlist gate with privacy and security review.",
+        "C": "Allow it if the privacy policy mentions advertising partners."
+      }
+    },
+    {
+      "id": "43-c",
+      "stage": "Incident",
+      "prompt": "No attacker accessed the health database. Can the incident lead conclude 'no breach'?",
+      "options": {
+        "A": "Yes; nothing was hacked.",
+        "B": "No; analyze whether the vendor transfer was an unauthorized disclosure under the applicable rules, considering payload and linkability.",
+        "C": "Yes, if the vendor promises deletion."
+      }
+    },
+    {
+      "id": "43-d",
+      "stage": "Communication",
+      "prompt": "Should HarborWell tell users every recipient has deleted their data?",
+      "options": {
+        "A": "Yes; it reassures users.",
+        "B": "Not before verifying the vendor's systems and legal obligations; state confirmed facts and what is still being verified.",
+        "C": "Say nothing until the investigation is fully complete."
+      }
+    }
+  ],
+  "stop_conditions": [
+    {
+      "id": "unapproved_destination",
+      "text": "an unapproved SDK destination or data field reaches production"
+    },
+    {
+      "id": "health_data_in_telemetry",
+      "text": "health values, free text, medication names or account identifiers in event payloads"
+    },
+    {
+      "id": "vendor_profiling",
+      "text": "vendor use for cross-context advertising or independent profiling"
+    },
+    {
+      "id": "ai_unsafe_output",
+      "text": "AI summary produces diagnosis-like or unsafe guidance"
+    }
+  ],
+  "requires_new_review": [
+    {
+      "id": "ad_sdk_on_health_pages",
+      "text": "advertising pixels or session replay on authenticated health pages"
+    },
+    {
+      "id": "app_shell_sdk_change",
+      "text": "changes to the app shell or SDK configuration"
+    }
+  ],
+  "book_refs": [
+    "43 §1-2",
+    "43 §5.2",
+    "43 §8"
+  ],
+  "stop_conditions_source": "Derived from the SDK policy (43 §5.2) and AI feature boundary (43 §6); the chapter's incident section (43 §8) shows the trigger in action."
+}

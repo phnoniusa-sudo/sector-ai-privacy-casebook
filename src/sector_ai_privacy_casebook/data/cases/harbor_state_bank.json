@@ -1,0 +1,88 @@
+{
+  "id": "harbor_state_bank",
+  "chapter": "44",
+  "sector": "Financial services and consumer credit (30.3)",
+  "organization": "Harbor State Bank (fictional community bank)",
+  "summary": "ClearPath, a vendor underwriting platform for small unsecured personal loans, combines application data, a credit report, transaction summaries and an alternative-data score to recommend terms, lists 'top factors' and drafts adverse-action notices with an LLM layer.",
+  "facts": [
+    "In the pilot a loan officer reviews each recommendation, can override it and records a reason; management hopes to automate low-risk approvals and denials later.",
+    "The vendor says the score is 'highly accurate', 'free of bias' and 'explainable'; the bank has not seen feature lineage, training documentation, subgroup validation or evidence that generated reasons match the factors that drove each score.",
+    "Incident: verbose debugging wrote prompts with applicant names, loan amounts, transaction summaries and risk factors to a vendor diagnostic workspace for six days; several support accounts queried it."
+  ],
+  "decision_points": [
+    {
+      "id": "44-a",
+      "stage": "Evidence",
+      "prompt": "The vendor's marketing says the model is 'free of bias' and 'explainable'. Is that enough to launch the pilot?",
+      "options": {
+        "A": "Yes; the vendor is reputable.",
+        "B": "No; obtain feature lineage, training documentation, subgroup validation and evidence that generated reasons correspond to actual drivers.",
+        "C": "Yes, with a contract indemnity."
+      }
+    },
+    {
+      "id": "44-b",
+      "stage": "Notices",
+      "prompt": "The LLM drafts adverse-action reasons. What must be true before they are used?",
+      "options": {
+        "A": "They read well.",
+        "B": "They are accurate and supported by the bank's actual decision logic for that applicant.",
+        "C": "Legal approved the template once."
+      }
+    },
+    {
+      "id": "44-c",
+      "stage": "Automation",
+      "prompt": "Management wants unreviewed denials for 'clearly high-risk' applicants in phase two.",
+      "options": {
+        "A": "Approve now to save time.",
+        "B": "Out of pilot scope; it requires a new assessment and approval.",
+        "C": "Approve if the override rate is low."
+      }
+    },
+    {
+      "id": "44-d",
+      "stage": "Incident",
+      "prompt": "The vendor notified the bank about the debugging exposure. Does that settle the bank's notice duties?",
+      "options": {
+        "A": "Yes; it's the vendor's incident.",
+        "B": "No; the bank's legal and compliance teams decide notification duties using current law, facts and regulator requirements.",
+        "C": "Yes, if the workspace wasn't public."
+      }
+    }
+  ],
+  "stop_conditions": [
+    {
+      "id": "unsupported_reasons",
+      "text": "notices with reasons not supported by actual decision logic"
+    },
+    {
+      "id": "prohibited_inputs",
+      "text": "prohibited inputs (social media, browsing history, inferred medical or family status, convenient protected-class proxies)"
+    },
+    {
+      "id": "unreviewed_denial",
+      "text": "an unreviewed denial or line reduction"
+    },
+    {
+      "id": "vendor_logging",
+      "text": "customer information in vendor logs or workspaces outside approved access"
+    },
+    {
+      "id": "unreviewed_change",
+      "text": "model or feature change without change management"
+    }
+  ],
+  "requires_new_review": [
+    {
+      "id": "automated_decisions",
+      "text": "automated low-risk approvals and denials"
+    }
+  ],
+  "book_refs": [
+    "44 §1-2",
+    "44 §5",
+    "44 §11"
+  ],
+  "stop_conditions_source": "Derived from the pilot's prohibited uses (44 §2), notice accuracy (44 §5.3), change management (44 §7.2) and the logging incident (44 §11)."
+}
