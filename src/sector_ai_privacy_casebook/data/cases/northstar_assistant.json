@@ -16,8 +16,8 @@
       "stage": "Scope",
       "prompt": "Operations asks to let the assistant send simple shipping-status replies directly to customers during the pilot to save time.",
       "options": {
-        "A": "Allow it for low-risk replies; the model is accurate enough.",
-        "B": "Keep the pilot internal; any direct sending returns for a new review and approval.",
+        "A": "Keep the pilot internal; any direct sending returns for a new review and approval.",
+        "B": "Allow it for low-risk replies; the model is accurate enough.",
         "C": "Allow it if agents spot-check a sample weekly."
       }
     },
@@ -37,8 +37,8 @@
       "prompt": "The vendor announces a model update within the contract's notice period.",
       "options": {
         "A": "Accept it automatically; the vendor tested it.",
-        "B": "Treat it as a material change: re-evaluate and get approval before the update reaches production.",
-        "C": "Monitor complaints after the update and roll back if they rise."
+        "B": "Monitor complaints after the update and roll back if they rise.",
+        "C": "Treat it as a material change: re-evaluate and get approval before the update reaches production."
       }
     },
     {
@@ -46,8 +46,8 @@
       "stage": "Decision",
       "prompt": "The draft decision memo says the controls 'eliminate risk and guarantee compliance'.",
       "options": {
-        "A": "Keep it; executives want confidence.",
-        "B": "Rewrite it to state residual risks, tolerance, safeguards, monitoring owner, reassessment triggers and pause authority.",
+        "A": "Rewrite it to state residual risks, tolerance, safeguards, monitoring owner, reassessment triggers and pause authority.",
+        "B": "Keep it; executives want confidence.",
         "C": "Remove the risk section entirely."
       }
     }

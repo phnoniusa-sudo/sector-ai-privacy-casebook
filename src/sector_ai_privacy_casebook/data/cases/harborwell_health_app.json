@@ -17,8 +17,8 @@
       "prompt": "Engineering says HIPAA doesn't apply because 'we're a consumer app', so there is nothing more to analyze.",
       "options": {
         "A": "Agree; consumer apps are unregulated.",
-        "B": "Map each cohort separately: HIPAA for clinic-pilot records if HarborWell is a business associate; FTC Act, HBNR, state consumer-health and breach laws for the consumer app.",
-        "C": "Treat everything as HIPAA PHI to be safe and stop there."
+        "B": "Treat everything as HIPAA PHI to be safe and stop there.",
+        "C": "Map each cohort separately: HIPAA for clinic-pilot records if HarborWell is a business associate; FTC Act, HBNR, state consumer-health and breach laws for the consumer app."
       }
     },
     {
@@ -26,8 +26,8 @@
       "stage": "SDK gate",
       "prompt": "Marketing wants the ad-measurement SDK on the medication timeline to attribute campaigns.",
       "options": {
-        "A": "Allow it with hashed IDs.",
-        "B": "No advertising pixels or session replay on authenticated health pages; SDKs pass an allowlist gate with privacy and security review.",
+        "A": "No advertising pixels or session replay on authenticated health pages; SDKs pass an allowlist gate with privacy and security review.",
+        "B": "Allow it with hashed IDs.",
         "C": "Allow it if the privacy policy mentions advertising partners."
       }
     },
@@ -47,8 +47,8 @@
       "prompt": "Should HarborWell tell users every recipient has deleted their data?",
       "options": {
         "A": "Yes; it reassures users.",
-        "B": "Not before verifying the vendor's systems and legal obligations; state confirmed facts and what is still being verified.",
-        "C": "Say nothing until the investigation is fully complete."
+        "B": "Say nothing until the investigation is fully complete.",
+        "C": "Not before verifying the vendor's systems and legal obligations; state confirmed facts and what is still being verified."
       }
     }
   ],

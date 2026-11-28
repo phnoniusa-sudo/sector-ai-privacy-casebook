@@ -98,10 +98,10 @@
   },
   "title": "Northstar agent-assist pilot: internal drafting only",
   "choices": {
-    "41-a": "B",
+    "41-a": "A",
     "41-b": "B",
-    "41-c": "B",
-    "41-d": "B"
+    "41-c": "C",
+    "41-d": "A"
   },
   "order": 1,
   "expect": {

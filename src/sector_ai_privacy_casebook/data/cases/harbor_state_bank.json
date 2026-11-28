@@ -15,8 +15,8 @@
       "stage": "Evidence",
       "prompt": "The vendor's marketing says the model is 'free of bias' and 'explainable'. Is that enough to launch the pilot?",
       "options": {
-        "A": "Yes; the vendor is reputable.",
-        "B": "No; obtain feature lineage, training documentation, subgroup validation and evidence that generated reasons correspond to actual drivers.",
+        "A": "No; obtain feature lineage, training documentation, subgroup validation and evidence that generated reasons correspond to actual drivers.",
+        "B": "Yes; the vendor is reputable.",
         "C": "Yes, with a contract indemnity."
       }
     },
@@ -36,8 +36,8 @@
       "prompt": "Management wants unreviewed denials for 'clearly high-risk' applicants in phase two.",
       "options": {
         "A": "Approve now to save time.",
-        "B": "Out of pilot scope; it requires a new assessment and approval.",
-        "C": "Approve if the override rate is low."
+        "B": "Approve if the override rate is low.",
+        "C": "Out of pilot scope; it requires a new assessment and approval."
       }
     },
     {
@@ -45,8 +45,8 @@
       "stage": "Incident",
       "prompt": "The vendor notified the bank about the debugging exposure. Does that settle the bank's notice duties?",
       "options": {
-        "A": "Yes; it's the vendor's incident.",
-        "B": "No; the bank's legal and compliance teams decide notification duties using current law, facts and regulator requirements.",
+        "A": "No; the bank's legal and compliance teams decide notification duties using current law, facts and regulator requirements.",
+        "B": "Yes; it's the vendor's incident.",
         "C": "Yes, if the workspace wasn't public."
       }
     }

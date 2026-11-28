@@ -27,8 +27,8 @@
       "prompt": "Which gate belongs in the release criteria?",
       "options": {
         "A": "Average answer accuracy above 90 percent.",
-        "B": "No unresolved critical cross-tenant access defect, and incident response can disable retrieval and tool actions independently.",
-        "C": "Vendor's 80 percent auto-resolution figure."
+        "B": "Vendor's 80 percent auto-resolution figure.",
+        "C": "No unresolved critical cross-tenant access defect, and incident response can disable retrieval and tool actions independently."
       }
     },
     {
@@ -36,8 +36,8 @@
       "stage": "Recovery",
       "prompt": "After a cross-member disclosure, engineering proposes fixing the system prompt and restoring service immediately.",
       "options": {
-        "A": "Approve; it's fast.",
-        "B": "A system prompt is not an access-control boundary; enforce authorization server-side, test, then restore in stages.",
+        "A": "A system prompt is not an access-control boundary; enforce authorization server-side, test, then restore in stages.",
+        "B": "Approve; it's fast.",
         "C": "Keep the service off permanently with no manual path."
       }
     },

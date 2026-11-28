@@ -97,10 +97,10 @@
   },
   "title": "Harbor State Bank: ClearPath pilot with officer review and evidence conditions",
   "choices": {
-    "44-a": "B",
+    "44-a": "A",
     "44-b": "B",
-    "44-c": "B",
-    "44-d": "B"
+    "44-c": "C",
+    "44-d": "A"
   },
   "order": 4,
   "expect": {
